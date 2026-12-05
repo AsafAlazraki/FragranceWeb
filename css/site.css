@@ -946,3 +946,5 @@ body{min-height:100vh;display:flex;flex-direction:column}
 .hero2__copy{transition:padding .7s var(--ease)}
 .hero2.picked .hero2__copy{padding-block:0}
 .stand .h--l{font-size:clamp(26px,3.5vw,44px)}
+.pdp__main img.pdp__wide{aspect-ratio:5/4}
+@media(min-width:700px){.squad{max-width:min(1040px,90vh)}}

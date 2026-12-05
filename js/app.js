@@ -28,9 +28,9 @@
       persona: 'The Mark', stands: 'Family, roots and what you leave behind.',
       gallery: ['img/legacy.jpg'], sizes: ['10 ml', '50 ml'], prices: { '10 ml': 39, '50 ml': 129 },
       line: 'Legacy is the scent that stays: fresh, green and grounded.', mood: 'Fresh, green and grounded', notes: { top: ['Green apple', 'Mint'], heart: ['Geranium', 'Clary sage'], base: ['Vetiver', 'Cedarwood', 'White musk'] }, lasts: 4, trail: 3 },
-    { h: 'stand-10', type: 'pack', img: 'img/stand.jpg', title: 'Players Collection Stand', size: '10 ml', pair: 'stand-50', sub: 'All four signature scents on one display stand.', price: 149,
+    { h: 'stand-10', type: 'pack', img: 'img/stand.jpg', cimg: 'img/stand-card.jpg', title: 'Players Collection Stand', size: '10 ml', pair: 'stand-50', sub: 'All four signature scents on one display stand.', price: 149,
       inside: ['Ascend, OG, Prosper and Legacy, 10 ml each', 'Black and gold display stand', 'Made for the bedside table or the bathroom bench'] },
-    { h: 'stand-50', type: 'pack', img: 'img/stand.jpg', title: 'Players Collection Stand', size: '50 ml', pair: 'stand-10', sub: 'All four signature scents on one display stand.', price: 469,
+    { h: 'stand-50', type: 'pack', img: 'img/stand.jpg', cimg: 'img/stand-card.jpg', title: 'Players Collection Stand', size: '50 ml', pair: 'stand-10', sub: 'All four signature scents on one display stand.', price: 469,
       inside: ['Ascend, OG, Prosper and Legacy, 50 ml each', 'Black and gold display stand', 'Made for the bedside table or the bathroom bench'] },
     { h: 'pack-small', type: 'pack', choose: true, soon: true, title: 'Toiletry Pack', size: 'Small', sub: 'The essentials, packed to travel.', price: 89,
       inside: ['Signature scent of your choice, 10 ml', 'Body wash', 'GSCENTO toiletry bag'] },
@@ -71,8 +71,8 @@
   var fromPrice = function (p) { return p.prices ? 'From ' + money(Math.min.apply(null, p.sizes.map(function (z) { return p.prices[z]; }))) : money(p.price); };
   var href = function (p) { return '#product-' + p.h; };
   /* Small thumbnail, or a branded tile when a product has no photo yet. */
-  var thumb = function (p) { return p.img ? '<img src="' + p.img + '" alt="">' : '<img class="gfit" src="img/g.png" alt="">'; };
-  var art = function (p) { return p.img ? '<img src="' + p.img + '" alt="">' : '<span class="gart"><img src="img/g.png" alt=""></span>'; };
+  var thumb = function (p) { return p.img ? '<img src="' + (p.cimg || p.img) + '" alt="">' : '<img class="gfit" src="img/g.png" alt="">'; };
+  var art = function (p) { return p.img ? '<img src="' + (p.cimg || p.img) + '" alt="">' : '<span class="gart"><img src="img/g.png" alt=""></span>'; };
 
   var I = {
     menu: '<path d="M3.5 7.5h17M3.5 12h17M3.5 16.5h17"/>',
@@ -436,7 +436,7 @@
       : isScent ? '<details><summary>About ' + p.by + ' ' + icon('chevron') + '</summary><p>' + p.stands + ' ' + p.line + '</p></details>'
       : '<details open><summary>Details ' + icon('chevron') + '</summary><p>' + p.sub + ' Full details land closer to launch.</p></details>';
     return '<div style="--accent:' + (p.accent || 'var(--gold)') + '"><div class="wrap pdp"><div class="pdp__gallery"><div class="pdp__main">' + heart(p) + (p.soon ? '<span class="badge">Coming soon</span>' : '') +
-      (gallery.length ? '<img id="pdp-img" src="' + gallery[0] + '" alt="' + name(p) + '" width="900" height="1350">' : '<span class="gart gart--l"><img src="img/g.png" alt=""></span>') + '</div>' +
+      (gallery.length ? '<img id="pdp-img"' + (p.pair ? ' class="pdp__wide" width="1600" height="1280"' : ' width="900" height="1350"') + ' src="' + gallery[0] + '" alt="' + name(p) + '">' : '<span class="gart gart--l"><img src="img/g.png" alt=""></span>') + '</div>' +
       (gallery.length > 1 ? '<div class="thumbs">' + gallery.map(function (g, i) { return '<button class="thumb" data-shot="' + i + '" aria-pressed="' + (i === 0) + '" aria-label="Show image ' + (i + 1) + '"><img src="' + g + '" alt=""></button>'; }).join('') + '</div>' : '') + '</div>' +
       '<div class="pdp__info"><nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#shop-' + p.cat + '">' + CATS[p.cat] + '</a><span>/</span><span aria-current="page">' + name(p) + '</span></nav>' +
       '<p class="cap">' + (isScent ? 'Signature fragrance · ' + p.persona : p.soon ? 'Coming soon' : p.pair ? 'The Players Collection' : 'Pack') + '</p><h1 class="pdp__title' + (isScent ? '' : ' pdp__title--s') + '">' + p.title + (p.size ? ' <span>' + p.size + '</span>' : '') + '</h1>' +
@@ -459,7 +459,7 @@
         '<p class="lede">' + p.stands + ' ' + p.line + '</p><p class="pp__soon">' + first(p) + '’s full story, in his own words, is coming soon.</p>' +
         '<ul class="pfacts"><li><span class="cap">Signature scent</span><strong>' + p.title + '</strong></li><li><span class="cap">Character</span><strong>' + p.mood + '</strong></li><li><span class="cap">Sizes</span><strong>' + p.sizes.join(' · ') + '</strong></li></ul></div></div></section>' +
         '<section class="sec light"><div class="wrap"><div class="sec__head"><div><p class="cap cap--gold">' + p.by + '</p><h2 class="h h--l">The ' + p.title + ' range</h2><p class="lede">The same scent, carried through the rest of the routine.</p></div></div><div class="grid">' +
-        PRODUCTS.filter(function (x) { return x.player === p.h; }).concat(ofType('pack')).map(card).join('') + '</div></div></section>' : '') +
+        PRODUCTS.filter(function (x) { return x.player === p.h; }).concat([by('stand-10'), by('stand-50')]).map(card).join('') + '</div></div></section>' : '') +
       '<section class="sec"><div class="wrap"><div class="sec__head"><div><p class="cap cap--gold">' + (isScent ? 'Shop by player' : 'Complete the set') + '</p><h2 class="h h--l">' + (isScent ? 'More of the collection' : 'Goes well with') + '</h2></div></div>' + (isScent ? '<div class="scents">' + scents.filter(function (x) { return x.h !== h; }).map(scentCard).join('') + '</div>' : '<div class="grid">' + others.map(card).join('') + '</div>') + '</div></section>' +
       '<div class="buybar" id="buybar"><div><strong>' + name(p) + '</strong><span class="muted">' + (isScent ? '<span data-size-label>' + pd.size + '</span> · ' : '') + '<span data-price>' + money(priceOf(p, pd.size)) + '</span></span></div>' +
       (p.soon ? '<button class="btn btn--gold" data-notice="soon">Notify me</button>' : '<button class="btn btn--gold" data-act="pdp-add">Add to bag</button>') + '</div></div>';
