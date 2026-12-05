@@ -949,3 +949,13 @@ body{min-height:100vh;display:flex;flex-direction:column}
 .pdp__main img.pdp__wide{aspect-ratio:5/4}
 @media(min-width:700px){.squad{max-width:min(1040px,90vh)}}
 #faq,#stand{scroll-margin-top:64px}
+.band{overflow:hidden}
+.rows--3 .row{align-items:stretch;grid-template-rows:1fr auto}
+.rows--3 .row__img{align-self:start}
+.rows--3 .row__body{display:flex;flex-direction:column;gap:4px;height:100%}
+.rows--3 .row__body .price{margin-top:auto;padding-top:4px}
+@media(max-width:819px){.pp .sizes{order:1}.pp__notes{order:2}.pp__scent>.textbtn{order:3}}
+.band.rvc{transform:none}
+.band.rvc img{transform:scale(1.03);transition:transform 1.5s cubic-bezier(.22,.8,.3,1)}
+.band.rvc.in img,.band:not(.rvc) img{transform:none}
+.band img{display:block}

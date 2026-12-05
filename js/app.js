@@ -446,7 +446,7 @@
         p.sizes.map(function (z, i) { return '<div><input type="radio" name="size" id="size-' + i + '" value="' + z + '"' + (z === pd.size ? ' checked' : '') + '><label for="size-' + i + '"><b>' + z + '</b><span>' + money(p.prices[z]) + '</span></label></div>'; }).join('') + '</div></fieldset>' : '') +
       (p.choose ? '<fieldset class="fs"><legend class="cap">Choose the scent</legend><div class="opt">' +
         scents.map(function (sc, i) { return '<div><input type="radio" name="size" id="size-' + i + '" value="' + sc.title + '"' + (i ? '' : ' checked') + '><label for="size-' + i + '"><b>' + sc.title + '</b><span>by ' + sc.by + '</span></label></div>'; }).join('') + '</div></fieldset>' : '') +
-      (p.pair ? '<div class="pairs"><span class="cap">Size</span><span class="pairs__on">' + p.size + ' bottles</span><a class="pairs__alt" href="' + href(by(p.pair)) + '">' + by(p.pair).size + ' bottles · ' + money(by(p.pair).price) + '</a></div>' : '') +
+      (p.pair ? '<div class="pairs"><span class="cap">Size</span><span class="pairs__on">' + p.size + ' bottles · ' + money(p.price) + '</span><a class="pairs__alt" href="' + href(by(p.pair)) + '">' + by(p.pair).size + ' bottles · ' + money(by(p.pair).price) + '</a></div>' : '') +
       '<div class="buy">' + cta + '</div>' +
       '<ul class="assure"><li>' + icon('truck') + 'Fast AU shipping</li><li>' + icon('pin') + 'Australian owned</li><li>' + icon('shield') + 'Secure checkout</li></ul>' +
       '<div>' + extra + '<details><summary>Shipping and returns ' + icon('chevron') + '</summary><p>Tracked shipping across Australia in 2 to 5 business days, free on orders over $150. Unopened items can be returned within 30 days.</p></details></div>' +
