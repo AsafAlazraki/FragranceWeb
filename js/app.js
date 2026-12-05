@@ -8,9 +8,9 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   var PRODUCTS = [
-    { h: 'og', type: 'scent', title: 'OG', by: 'Kodi Nikorima', img: 'img/og.jpg', accent: '#d4a94e',
+    { h: 'og', type: 'scent', title: 'OG', by: 'Kodi Nikorima', img: 'img/og.jpg', accent: '#86661f',
       gallery: ['img/og.jpg', 'img/box.jpg', 'img/campaign.jpg'], sizes: ['10 ml', '50 ml'] },
-    { h: 'prosper', type: 'scent', title: 'Prosper', by: 'Isaiya Katoa', img: 'img/prosper.jpg', accent: '#35c878',
+    { h: 'prosper', type: 'scent', title: 'Prosper', by: 'Isaiya Katoa', img: 'img/prosper.jpg', accent: '#0f7a43',
       gallery: ['img/prosper.jpg'], sizes: ['10 ml', '50 ml'] },
     { h: 'daily-set', type: 'pack', soon: true, title: 'A Scent for Each Day', sub: 'The player fragrances together, in 10 ml or 50 ml bottles.' },
     { h: 'pack-small', type: 'pack', soon: true, title: 'Toiletry Pack', size: 'Small', sub: 'GSCENTO essentials, packed to travel.' },
@@ -101,7 +101,7 @@
     var help = HELP.filter(function (x) { return (x[0] + ' ' + x[1]).toLowerCase().indexOf(q) > -1; });
     if (!hits.length && !help.length) return '<p class="muted">Nothing found for \u201c' + q.replace(/[<>&]/g, '') + '\u201d. Try OG, Prosper or packs.</p>';
     return '<p class="cap">' + (hits.length + help.length) + ' result' + (hits.length + help.length === 1 ? '' : 's') + '</p><div>' +
-      hits.map(function (p) { return '<a class="hit" href="' + href(p) + '"><span class="line__img"><img src="' + (p.img || 'img/g.jpg') + '" alt=""' + (p.img ? '' : ' style="object-fit:contain;padding:18%;mix-blend-mode:lighten"') + '></span><span><span class="line__t" style="display:block">' + p.title + (p.size ? ' · ' + p.size : '') + '</span><span class="line__s">' + (p.by ? 'by ' + p.by : p.soon ? 'Coming soon' : '') + '</span></span>' + icon('arrow') + '</a>'; }).join('') +
+      hits.map(function (p) { return '<a class="hit" href="' + href(p) + '"><span class="line__img"><img src="' + (p.img || 'img/g.png') + '" alt=""' + (p.img ? '' : ' style="object-fit:contain;padding:18%"') + '></span><span><span class="line__t" style="display:block">' + p.title + (p.size ? ' · ' + p.size : '') + '</span><span class="line__s">' + (p.by ? 'by ' + p.by : p.soon ? 'Coming soon' : '') + '</span></span>' + icon('arrow') + '</a>'; }).join('') +
       help.map(function (x) { return '<div class="hit" style="grid-template-columns:1fr"><span><span class="line__t" style="display:block">' + x[1] + '</span><span class="line__s">' + x[2] + '</span></span></div>'; }).join('') + '</div>';
   }
   function openSearch() {
@@ -147,14 +147,14 @@
   function chrome() {
     $('#header').innerHTML = '<div class="hdr__in">' +
       '<button class="iconbtn hdr__menu" data-open="nav" aria-label="Open menu">' + icon('menu') + '</button>' +
-      '<a class="logo" href="#home" aria-label="GSCENTO home"><img src="img/wordmark.jpg" alt="GSCENTO" width="900" height="114"></a>' +
+      '<a class="logo" href="#home" aria-label="GSCENTO home"><img src="img/wordmark-ink.png" alt="GSCENTO" width="800" height="102"></a>' +
       '<nav class="hdr__nav" aria-label="Primary">' + NAV.map(function (n) { return '<a class="navlink" href="' + n[0] + '">' + n[1] + '</a>'; }).join('') + '</nav>' +
       '<div class="hdr__util"><button class="iconbtn" data-open="search" aria-label="Search">' + icon('search') + '</button><button class="iconbtn hdr__opt" data-notice="account" aria-label="Account">' + icon('user') + '</button><a class="iconbtn hdr__opt" href="#wishlist" aria-label="Wishlist">' + icon('heart') + '</a><button class="iconbtn" data-open="cart" aria-label="Open bag">' + icon('bag') + '<span class="bagn" id="bagn" hidden>0</span></button></div></div>';
     $('#nav').innerHTML = '<div class="drawer__head"><p class="cap cap--gold">Menu</p><button class="iconbtn" data-close aria-label="Close menu">' + icon('close') + '</button></div>' +
       '<div class="drawer__body"><nav class="navbig" aria-label="Mobile">' + [['#home', 'Home']].concat(NAV).map(function (n) { return '<a href="' + n[0] + '">' + n[1] + icon('arrow') + '</a>'; }).join('') + '</nav>' +
       '<div style="display:grid;gap:10px"><a class="btn btn--block" href="#wishlist">' + icon('heart') + 'Wishlist</a><button class="btn btn--block" data-notice="account">' + icon('user') + 'Account</button></div><p class="cap">Skin · Grooming · Scent</p></div>';
     $('#footer').innerHTML = '<div class="wrap"><div class="ftr__grid"><div class="ftr__brand">' +
-      '<img src="img/wordmark.jpg" alt="GSCENTO" width="900" height="114"><p class="cap">Skin · Grooming · Scent</p>' +
+      '<img src="img/wordmark-gold.png" alt="GSCENTO" width="800" height="102"><p class="cap">Skin · Grooming · Scent</p>' +
       '<p class="muted" style="max-width:38ch">Be first to hear about new player scents, packs and the range to come.</p>' +
       '<form class="news" id="news"><label for="news-email" style="position:absolute;left:-9999px">Email address</label><input id="news-email" type="email" required placeholder="Email address" autocomplete="email"><button type="submit">Join</button></form></div>' +
       '<div class="ftr__cols"><div><h3>Shop</h3><a href="#product-og">OG by Kodi Nikorima</a><a href="#product-prosper">Prosper by Isaiya Katoa</a><a href="#shop-packs">Packs</a><a href="#shop-soon">Coming soon</a></div>' +
@@ -172,7 +172,7 @@
   function scentCard(p) {
     return '<article class="scent" style="--accent:' + p.accent + '">' + heart(p) + '<a class="scent__img" href="#product-' + p.h + '" aria-label="' + p.title + ' by ' + p.by + '"><img src="' + p.img + '" alt="' + p.title + ' by ' + p.by + ', eau de parfum bottle" loading="lazy" width="900" height="1350"></a>' +
       '<div class="scent__body"><div class="scent__name"><h3><a href="#product-' + p.h + '">' + p.title + '</a></h3><p class="cap">by ' + p.by + '</p></div>' +
-      '<p class="cap" style="color:var(--grey)">Eau de parfum · Pour homme · Price TBC</p>' +
+      '<p class="cap" style="color:var(--fg3)">Eau de parfum · Pour homme · Price TBC</p>' +
       '<div class="sizes">' + p.sizes.map(function (z) { return '<button class="sizebtn" data-add="' + p.h + '" data-size="' + z + '" aria-label="Add ' + p.title + ' ' + z + ' to bag"><b>' + z + '</b><span>Add ' + icon('plus') + '</span></button>'; }).join('') + '</div></div></article>';
   }
   function card(p) {
@@ -181,22 +181,26 @@
         '<div class="card__body"><h3 class="card__title"><a href="#product-' + p.h + '">' + p.title + '</a></h3><p class="card__sub">by ' + p.by + '</p><p class="tag">' + p.sizes.join(' · ') + ' · Price TBC</p></div>' +
         '<div class="card__foot"><a class="btn btn--gold" href="#product-' + p.h + '">Select size</a></div></article>';
     }
-    return '<article class="card">' + heart(p) + '<div class="card__img">' + (p.img ? '<img src="' + p.img + '" alt="GSCENTO merch" loading="lazy">' : '<img src="img/g.jpg" alt="" loading="lazy" style="object-fit:contain;padding:22%;mix-blend-mode:lighten;opacity:.55">') + '<span class="badge">Coming soon</span></div>' +
+    return '<article class="card">' + heart(p) + '<div class="card__img">' + (p.img ? '<img src="' + p.img + '" alt="GSCENTO merch" loading="lazy">' : '<img src="img/g.png" alt="" loading="lazy" style="object-fit:contain;padding:24%">') + '<span class="badge">Coming soon</span></div>' +
       '<div class="card__body"><h3 class="card__title">' + p.title + (p.size ? ' <span style="color:var(--gold)">· ' + p.size + '</span>' : '') + '</h3><p class="card__sub">' + p.sub + '</p></div>' +
       '<div class="card__foot"><button class="btn" data-notice="soon">' + icon('bell') + 'Notify me</button></div></article>';
   }
+  function marquee() {
+    var t = '<span>Greatness has a scent.</span><span>Skin · Grooming · Scent</span><span>Greatness has a scent.</span><span>Australian owned</span>';
+    return '<div class="marq" aria-hidden="true"><div class="marq__t">' + t + t + '</div></div>';
+  }
   function story() {
-    return '<section class="sec"><div class="wrap split"><div class="split__copy"><p class="cap cap--gold">The GSCENTO story</p><hr class="rule">' +
+    return '<section class="sec dark story"><div class="wrap split"><div class="split__copy"><p class="cap cap--gold">The GSCENTO story</p><hr class="rule">' +
       '<h2 class="h h--l">Greatness has a scent.</h2>' +
       '<p class="lede">GSCENTO is a premium men’s fragrance, grooming and skincare brand created for the modern man, led by NRL star Kodi Nikorima and built on performance, discipline and individuality.</p>' +
       '<a class="btn" href="#shop">Shop the scents ' + icon('arrow') + '</a></div>' +
-      '<img class="gmark" src="img/g.jpg" alt="GSCENTO G monogram" width="690" height="570" loading="lazy"></div></section>';
+      '<img class="gmark" src="img/g.png" alt="GSCENTO G monogram" width="420" height="508" loading="lazy"></div></section>';
   }
 
   /* ---------- Views ---------- */
   function vHome() {
     var og = by('og');
-    return '<section class="hero"><div class="hero__in">' +
+    return '<section class="hero dark"><div class="hero__in">' +
       '<div class="hero__art"><img src="img/og.jpg" alt="OG by Kodi Nikorima, eau de parfum bottle" width="900" height="1350" fetchpriority="high"></div>' +
       '<div class="hero__copy"><p class="cap cap--gold rise">Skin · Grooming · Scent</p>' +
       '<h1 class="h h--xl rise">Greatness <br>has a <b>scent.</b></h1>' +
@@ -204,11 +208,11 @@
       '<div class="hero__cta rise"><a class="btn btn--gold" href="#product-og">Shop OG ' + icon('arrow') + '</a><a class="btn" href="#shop">Explore the scents</a></div></div>' +
       '</div></section>' + trust() +
       '<section class="sec"><div class="wrap"><div class="sec__head"><div><p class="cap cap--gold">NRL players’ signature scents</p><h2 class="h h--l">Choose your player</h2></div><a class="textbtn" href="#shop">View all</a></div>' +
-      '<div class="scents">' + scents.map(scentCard).join('') + '</div></div></section>' +
-      '<section class="band"><img src="img/campaign.jpg" alt="Kodi Nikorima holding a bottle of GSCENTO OG. Greatness has a scent." width="1536" height="1024"><div class="band__cta"><a class="btn btn--gold" href="#product-og">Shop OG now ' + icon('arrow') + '</a></div></section>' +
-      '<section class="sec sec--coal"><div class="wrap"><div class="sec__head"><div><p class="cap cap--gold">Packs</p><h2 class="h h--l">A scent for each day</h2><p class="lede">Player fragrances in 10 ml and 50 ml bottles, plus small, medium and large toiletry packs.</p></div><a class="textbtn" href="#shop-packs">View packs</a></div>' +
+      '<div class="scents">' + scents.map(scentCard).join('') + '</div></div></section>' + marquee() +
+      '<section class="band dark"><img src="img/campaign.jpg" alt="Kodi Nikorima holding a bottle of GSCENTO OG. Greatness has a scent." width="1536" height="1024"><div class="band__cta"><a class="btn btn--gold" href="#product-og">Shop OG now ' + icon('arrow') + '</a></div></section>' +
+      '<section class="sec sec--alt"><div class="wrap"><div class="sec__head"><div><p class="cap cap--gold">Packs</p><h2 class="h h--l">A scent for each day</h2><p class="lede">Player fragrances in 10 ml and 50 ml bottles, plus small, medium and large toiletry packs.</p></div><a class="textbtn" href="#shop-packs">View packs</a></div>' +
       '<div class="grid">' + PRODUCTS.filter(function (p) { return p.type === 'pack'; }).map(card).join('') + '</div></div></section>' +
-      '<section class="sec"><div class="wrap split split--flip"><div class="split__img"><img src="img/merch.jpg" alt="GSCENTO hoodie, tee, cap, duffle bag, towel, bottle and socks" width="1400" height="924" loading="lazy"></div>' +
+      '<section class="sec"><div class="wrap split split--flip"><div class="split__img"><img src="img/merch.jpg" alt="GSCENTO hoodie, tee, cap, duffle bag, towel, bottle and socks" width="1400" height="924"></div>' +
       '<div class="split__copy"><p class="cap cap--gold">The range to come</p><hr class="rule"><h2 class="h h--l">More than a fragrance</h2>' +
       '<p class="lede">Body washes, car air fresheners, merch and more are on the way.</p><a class="btn" href="#shop-soon">See what’s coming ' + icon('arrow') + '</a></div></div></section>' +
       story();
@@ -246,14 +250,14 @@
       '<div><details><summary>Scent notes ' + icon('chevron') + '</summary><p><span class="ph">Placeholder</span></p><p>Top, heart and base notes for ' + p.title + ' go here once confirmed by GSCENTO.</p></details><details><summary>About ' + p.by + ' ' + icon('chevron') + '</summary><p><span class="ph">Placeholder</span></p><p>The player\u2019s story and why this scent is theirs.</p></details>' +
       '<details><summary>Shipping and returns ' + icon('chevron') + '</summary><p>Fast shipping across Australia. Full shipping and returns details are added at launch.</p></details></div>' +
       '</div></div>' +
-      '<section class="sec sec--coal"><div class="wrap"><div class="sec__head"><div><p class="cap cap--gold">Complete the line-up</p><h2 class="h h--l">Another player, another scent</h2></div></div><div class="scents">' + other.map(scentCard).join('') +
-      '<article class="scent"><div class="scent__img" style="display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 45%,#1d1a13,#0a0a0a 75%)"><img src="img/g.jpg" alt="" style="width:46%;height:auto;mix-blend-mode:lighten;opacity:.6"></div><div class="scent__body"><div class="scent__name"><h3 style="font-size:clamp(18px,2vw,24px)">A scent for each day</h3><p class="cap">Coming soon</p></div><p class="muted">Player fragrances together, in 10 ml or 50 ml bottles.</p><a class="btn" href="#shop-packs">View packs ' + icon('arrow') + '</a></div></article>' +
+      '<section class="sec sec--alt"><div class="wrap"><div class="sec__head"><div><p class="cap cap--gold">Complete the line-up</p><h2 class="h h--l">Another player, another scent</h2></div></div><div class="scents">' + other.map(scentCard).join('') +
+      '<article class="scent"><div class="scent__img" style="display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 45%,#1d1a13,#0a0a0a 75%)"><img src="img/g.png" alt="" style="width:46%;height:auto"></div><div class="scent__body"><div class="scent__name"><h3 style="font-size:clamp(18px,2vw,24px)">A scent for each day</h3><p class="cap">Coming soon</p></div><p class="muted">Player fragrances together, in 10 ml or 50 ml bottles.</p><a class="btn" href="#shop-packs">View packs ' + icon('arrow') + '</a></div></article>' +
       '</div></div></section>' +
-      '<div class="buybar" id="buybar"><div><strong style="color:' + p.accent + ';font-weight:500">' + p.title + '</strong> · <span data-size-label>' + pd.size + '</span></div><button class="btn btn--gold" data-act="pdp-add">Add to bag</button></div></div>';
+      '<div class="buybar" id="buybar"><div><strong style="font-weight:600">' + p.title + '</strong> · <span data-size-label>' + pd.size + '</span></div><button class="btn btn--gold" data-act="pdp-add">Add to bag</button></div></div>';
   }
   function vStory() {
     return '<div class="wrap"><div class="pagehead"><nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span aria-current="page">Story</span></nav></div></div>' + story() +
-      '<section class="band"><img src="img/campaign.jpg" alt="Kodi Nikorima holding a bottle of GSCENTO OG. Greatness has a scent." width="1536" height="1024"></section>' + trust() +
+      '<section class="band dark"><img src="img/campaign.jpg" alt="Kodi Nikorima holding a bottle of GSCENTO OG. Greatness has a scent." width="1536" height="1024"></section>' + trust() +
       '<section class="sec"><div class="wrap"><div class="sec__head"><div><p class="cap cap--gold">NRL players’ signature scents</p><h2 class="h h--l">Choose your player</h2></div></div><div class="scents">' + scents.map(scentCard).join('') + '</div></div></section>';
   }
 
@@ -261,6 +265,24 @@
     var list = wish.map(by).filter(Boolean);
     return '<div class="wrap"><div class="pagehead"><nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span aria-current="page">Wishlist</span></nav><h1 class="h h--l">Your wishlist</h1></div><div style="padding-bottom:clamp(56px,7vw,104px)">' +
       (list.length ? '<div class="grid">' + list.map(card).join('') + '</div>' : '<div class="empty"><p class="muted">Nothing saved yet. Tap the heart on any scent to keep it here.</p><a class="btn btn--gold" href="#shop">Shop the scents ' + icon('arrow') + '</a></div>') + '</div></div>';
+  }
+
+  /* Scroll reveals. Content stays visible if the observer is missing. */
+  var rio;
+  function reveal() {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    if (rio) rio.disconnect();
+    rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target; el.classList.add('in'); rio.unobserve(el);
+        setTimeout(function () { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); }, 1500);
+      });
+    }, { threshold: 0.08 });
+    $$('.sec__head,.scent,.card,.split__copy,.split__img,.gmark,.band img,.pdp__info>*').forEach(function (el, i) {
+      var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+      el.style.setProperty('--d', (sib % 4) * 90 + 'ms'); el.classList.add('rv'); rio.observe(el);
+    });
   }
 
   /* ---------- Router ---------- */
@@ -279,6 +301,7 @@
     document.title = title;
     $$('.navlink').forEach(function (a) { var on = a.getAttribute('href') === '#' + r; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     window.scrollTo(0, 0);
+    reveal();
     if (io) io.disconnect();
     var addBtn = $('#pdp-add'), bar = $('#buybar');
     if (addBtn && bar && 'IntersectionObserver' in window) {
