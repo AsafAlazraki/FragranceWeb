@@ -8,9 +8,9 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   var PRODUCTS = [
-    { h: 'og', type: 'scent', title: 'OG', by: 'Kodi Nikorima', img: 'img/og.jpg', accent: '#86661f',
+    { h: 'og', type: 'scent', title: 'OG', by: 'Kodi Nikorima', img: 'img/og.jpg', accent: '#d4a94e',
       gallery: ['img/og.jpg', 'img/box.jpg', 'img/campaign.jpg'], sizes: ['10 ml', '50 ml'] },
-    { h: 'prosper', type: 'scent', title: 'Prosper', by: 'Isaiya Katoa', img: 'img/prosper.jpg', accent: '#0f7a43',
+    { h: 'prosper', type: 'scent', title: 'Prosper', by: 'Isaiya Katoa', img: 'img/prosper.jpg', accent: '#35c878',
       gallery: ['img/prosper.jpg'], sizes: ['10 ml', '50 ml'] },
     { h: 'daily-set', type: 'pack', soon: true, title: 'A Scent for Each Day', sub: 'The player fragrances together, in 10 ml or 50 ml bottles.' },
     { h: 'pack-small', type: 'pack', soon: true, title: 'Toiletry Pack', size: 'Small', sub: 'GSCENTO essentials, packed to travel.' },
@@ -147,7 +147,7 @@
   function chrome() {
     $('#header').innerHTML = '<div class="hdr__in">' +
       '<button class="iconbtn hdr__menu" data-open="nav" aria-label="Open menu">' + icon('menu') + '</button>' +
-      '<a class="logo" href="#home" aria-label="GSCENTO home"><img src="img/wordmark-ink.png" alt="GSCENTO" width="800" height="102"></a>' +
+      '<a class="logo" href="#home" aria-label="GSCENTO home"><img src="img/wordmark-gold.png" alt="GSCENTO" width="800" height="102"></a>' +
       '<nav class="hdr__nav" aria-label="Primary">' + NAV.map(function (n) { return '<a class="navlink" href="' + n[0] + '">' + n[1] + '</a>'; }).join('') + '</nav>' +
       '<div class="hdr__util"><button class="iconbtn" data-open="search" aria-label="Search">' + icon('search') + '</button><button class="iconbtn hdr__opt" data-notice="account" aria-label="Account">' + icon('user') + '</button><a class="iconbtn hdr__opt" href="#wishlist" aria-label="Wishlist">' + icon('heart') + '</a><button class="iconbtn" data-open="cart" aria-label="Open bag">' + icon('bag') + '<span class="bagn" id="bagn" hidden>0</span></button></div></div>';
     $('#nav').innerHTML = '<div class="drawer__head"><p class="cap cap--gold">Menu</p><button class="iconbtn" data-close aria-label="Close menu">' + icon('close') + '</button></div>' +
@@ -177,7 +177,7 @@
   }
   function card(p) {
     if (p.type === 'scent') {
-      return '<article class="card" style="--accent:' + p.accent + '">' + heart(p) + '<a class="card__img" href="#product-' + p.h + '" tabindex="-1" aria-hidden="true"><img src="' + p.img + '" alt="" loading="lazy" style="object-position:50% 55%"></a>' +
+      return '<article class="card" style="--accent:' + p.accent + '">' + heart(p) + '<a class="card__img" href="#product-' + p.h + '" tabindex="-1" aria-hidden="true"><img src="' + p.img + '" alt="" loading="lazy"></a>' +
         '<div class="card__body"><h3 class="card__title"><a href="#product-' + p.h + '">' + p.title + '</a></h3><p class="card__sub">by ' + p.by + '</p><p class="tag">' + p.sizes.join(' · ') + ' · Price TBC</p></div>' +
         '<div class="card__foot"><a class="btn btn--gold" href="#product-' + p.h + '">Select size</a></div></article>';
     }
@@ -208,7 +208,7 @@
       '<div class="hero__cta rise"><a class="btn btn--gold" href="#product-og">Shop OG ' + icon('arrow') + '</a><a class="btn" href="#shop">Explore the scents</a></div></div>' +
       '</div></section>' + trust() +
       '<section class="sec"><div class="wrap"><div class="sec__head"><div><p class="cap cap--gold">NRL players’ signature scents</p><h2 class="h h--l">Choose your player</h2></div><a class="textbtn" href="#shop">View all</a></div>' +
-      '<div class="scents">' + scents.map(scentCard).join('') + '</div></div></section>' + marquee() +
+      '<div class="scents">' + scents.map(scentCard).join('') + '</div></div></section>' +
       '<section class="band dark"><img src="img/campaign.jpg" alt="Kodi Nikorima holding a bottle of GSCENTO OG. Greatness has a scent." width="1536" height="1024"><div class="band__cta"><a class="btn btn--gold" href="#product-og">Shop OG now ' + icon('arrow') + '</a></div></section>' +
       '<section class="sec sec--alt"><div class="wrap"><div class="sec__head"><div><p class="cap cap--gold">Packs</p><h2 class="h h--l">A scent for each day</h2><p class="lede">Player fragrances in 10 ml and 50 ml bottles, plus small, medium and large toiletry packs.</p></div><a class="textbtn" href="#shop-packs">View packs</a></div>' +
       '<div class="grid">' + PRODUCTS.filter(function (p) { return p.type === 'pack'; }).map(card).join('') + '</div></div></section>' +
