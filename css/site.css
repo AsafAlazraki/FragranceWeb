@@ -792,3 +792,26 @@ html{background:#050505}
 .hero2{padding-bottom:clamp(40px,6vw,72px)}
 .squad__in::after{background:linear-gradient(180deg,rgba(5,5,5,0) 0%,rgba(5,5,5,.86) 34%,#050505 62%);top:36cqw;height:24cqw}
 .tiles{border-top:1px solid var(--line)}
+
+/* FAQ: heading stays put, answers open smoothly */
+.ph{display:none!important}
+.faq{align-items:start}
+.faq__head{align-content:start}
+@media(min-width:900px){.faq__head{position:sticky;top:112px}}
+.acc{border-top:1px solid var(--edge)}
+.acc:last-child{border-bottom:1px solid var(--edge)}
+.acc__q{width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--fg);transition:color .4s var(--ease)}
+.acc__q:hover{color:var(--gold)}
+.acc__q .icon{width:18px;height:18px;transition:transform .5s var(--ease)}
+.acc.open .acc__q .icon{transform:rotate(180deg)}
+.acc__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)}
+.acc__a>div{overflow:hidden;min-height:0}
+.acc.open .acc__a{grid-template-rows:1fr}
+.acc__a p{color:var(--fg2);padding:0 0 22px;font-size:15px;max-width:60ch}
+
+/* Kodi feature: copy and photo side by side, nothing overlapping */
+@media(min-width:900px){
+  .camp{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(24px,4vw,64px);min-height:0;padding:clamp(44px,5vw,84px) max(var(--gutter),calc((100% - var(--max))/2 + var(--gutter)))}
+  .camp>img{position:static;inset:auto;grid-column:2;grid-row:1;width:100%;height:clamp(380px,42vw,600px);aspect-ratio:auto;object-position:42% 18%;-webkit-mask-image:none;mask-image:none;border:1px solid var(--line)}
+  .camp .wrap{grid-column:1;grid-row:1;padding:0;margin:0;max-width:none}
+}

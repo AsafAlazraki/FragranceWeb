@@ -148,7 +148,7 @@
   }
 
   /* ---------- Search ---------- */
-  var HELP = [['shipping delivery', 'Shipping', 'Fast AU shipping. Full details at launch.'], ['returns refund', 'Returns', 'Returns details are added at launch.'], ['contact email phone', 'Contact', 'Contact details are added at launch.']];
+  var HELP = [['shipping delivery', 'Shipping', 'Tracked AU shipping in 2 to 5 business days. Free over $150.'], ['returns refund', 'Returns', 'Unopened items can be returned within 30 days.'], ['contact email phone', 'Contact', 'Contact details are added at launch.']];
   function searchResults(q) {
     q = q.trim().toLowerCase();
     if (!q) return '<p class="cap">Popular</p><div class="chips">' + ['OG', 'Ascend', 'Prosper', 'Legacy', 'Packs', 'Body wash'].map(function (c) { return '<button class="chip" data-q="' + c + '">' + c + '</button>'; }).join('') + '</div>';
@@ -307,10 +307,16 @@
       '<p class="lede">Black, gold and signed by the player. Every signature fragrance arrives in its own presentation box, ready to gift or keep.</p>' +
       '<a class="btn btn--gold" href="#product-og">Shop OG ' + icon('arrow') + '</a></div></div></section>';
   }
+  function acc(q, a, open) {
+    return '<div class="acc' + (open ? ' open' : '') + '"><button class="acc__q" data-acc aria-expanded="' + !!open + '">' + q + ' ' + icon('chevron') + '</button><div class="acc__a"><div><p>' + a + '</p></div></div></div>';
+  }
   function faq() {
-    var q = [['How fast is shipping?', 'Orders ship from Australia. Delivery times and rates are confirmed at launch.'], ['What sizes do the scents come in?', 'Every player fragrance comes in 10 ml and 50 ml bottles.'], ['Can I return an order?', 'The returns policy is confirmed at launch.'], ['Which players have a scent?', 'Ascend by Isaiya Katoa, OG by Kodi Nikorima, Prosper by Jamayne Isaako and Legacy by Tyrone Peachey.']];
-    return '<section class="sec light sec--alt"><div class="wrap faq"><div class="split__copy"><p class="cap cap--gold">Good to know</p><hr class="rule"><h2 class="h h--l">Questions, answered</h2><p class="ph">Placeholder answers</p></div><div>' +
-      q.map(function (x) { return '<details><summary>' + x[0] + ' ' + icon('chevron') + '</summary><p>' + x[1] + '</p></details>'; }).join('') + '</div></div></section>';
+    var q = [['How fast is shipping?', 'Orders are packed in Australia and sent with tracking. Most arrive in 2 to 5 business days, and orders over $150 ship free.'],
+      ['What sizes do the scents come in?', 'Every signature scent comes in a 10 ml travel size and a 50 ml bottle.'],
+      ['Can I return an order?', 'Yes. Unopened items can be returned within 30 days for a refund or an exchange.'],
+      ['Which players have a scent?', 'Ascend by Isaiya Katoa, OG by Kodi Nikorima, Prosper by Jamayne Isaako and Legacy by Tyrone Peachey.']];
+    return '<section class="sec light sec--alt"><div class="wrap faq"><div class="split__copy faq__head"><p class="cap cap--gold">Good to know</p><hr class="rule"><h2 class="h h--l">Questions, answered</h2></div><div class="faq__list">' +
+      q.map(function (x, i) { return acc(x[0], x[1], i === 0); }).join('') + '</div></div></section>';
   }
   function story(cut) {
     return '<section class="sec story2' + (cut ? ' has-cut' : '') + '"><div class="wrap story2__g"><div class="story2__lead"><p class="cap cap--gold">The GSCENTO story</p><hr class="rule">' +
@@ -393,14 +399,14 @@
       '<div class="pdp__info"><nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#shop-' + p.cat + '">' + CATS[p.cat] + '</a><span>/</span><span aria-current="page">' + name(p) + '</span></nav>' +
       '<p class="cap">' + (isScent ? 'Signature fragrance · ' + p.persona : p.soon ? 'Coming soon' : 'Pack') + '</p><h1 class="pdp__title' + (isScent ? '' : ' pdp__title--s') + '">' + p.title + (p.size ? ' <span>' + p.size + '</span>' : '') + '</h1>' +
       (isScent ? '<p class="cap" style="font-size:13px">by ' + p.by + '</p><p class="lede">' + p.mood + '. Eau de parfum pour homme, the signature scent of ' + p.by + '.</p>' : '<p class="lede">' + p.sub + '</p>') +
-      '<p class="pdp__price"><span data-price>' + money(priceOf(p, pd.size)) + '</span> <span class="tag">AUD · placeholder price</span></p>' +
+      '<p class="pdp__price"><span data-price>' + money(priceOf(p, pd.size)) + '</span> <span class="tag">AUD</span></p>' +
       (isScent ? '<fieldset class="fs"><legend class="cap">Size</legend><div class="opt">' +
         p.sizes.map(function (z, i) { return '<div><input type="radio" name="size" id="size-' + i + '" value="' + z + '"' + (z === pd.size ? ' checked' : '') + '><label for="size-' + i + '"><b>' + z + '</b><span>' + money(p.prices[z]) + '</span></label></div>'; }).join('') + '</div></fieldset>' : '') +
       (p.choose ? '<fieldset class="fs"><legend class="cap">Choose the scent</legend><div class="opt">' +
         scents.map(function (sc, i) { return '<div><input type="radio" name="size" id="size-' + i + '" value="' + sc.title + '"' + (i ? '' : ' checked') + '><label for="size-' + i + '"><b>' + sc.title + '</b><span>by ' + sc.by + '</span></label></div>'; }).join('') + '</div></fieldset>' : '') +
       '<div class="buy">' + cta + '</div>' +
       '<ul class="assure"><li>' + icon('truck') + 'Fast AU shipping</li><li>' + icon('pin') + 'Australian owned</li><li>' + icon('shield') + 'Secure checkout</li></ul>' +
-      '<div>' + extra + '<details><summary>Shipping and returns ' + icon('chevron') + '</summary><p>Fast shipping across Australia. Full shipping and returns details are added at launch.</p></details></div>' +
+      '<div>' + extra + '<details><summary>Shipping and returns ' + icon('chevron') + '</summary><p>Tracked shipping across Australia in 2 to 5 business days, free on orders over $150. Unopened items can be returned within 30 days.</p></details></div>' +
       '</div></div>' +
       (isScent ? '<section class="sec sec--alt"><div class="wrap"><div class="sec__head"><div><p class="cap cap--gold">The scent</p><h2 class="h h--l">' + p.mood + '</h2></div><p class="ph">Placeholder notes</p></div>' +
         '<ol class="notes">' + [['Top', 'First impression', p.notes.top], ['Heart', 'The character', p.notes.heart], ['Base', 'What stays', p.notes.base]].map(function (n) { return '<li><p class="cap cap--gold">' + n[0] + '</p><strong>' + n[2].join('<br>') + '</strong><span class="muted">' + n[1] + '</span></li>'; }).join('') + '</ol>' +
@@ -441,7 +447,7 @@
     }, { rootMargin: '0px 0px 8% 0px', threshold: 0 });
     var side = function (el) { var p = el.parentNode; return p && p.classList && (p.classList.contains('rail') || (p.classList.contains('scents') && window.innerWidth < 760)); };
     $$('.rail,.scents').forEach(function (el) { if (el.classList.contains('rail') || window.innerWidth < 760) { el.classList.add('rv'); rio.observe(el); } });
-    $$('.sec__head,.sig__head,.pcard,.card,.row,.tile,.camp__copy>*,.split__copy>*,.story2__lead>*,.story2__body>.lede,.story2__body>.btn,.pillars li,.notes li,.meter,.faq details,.pdp__info>*,.pfacts li,.sig__cta').forEach(function (el) {
+    $$('.sec__head,.sig__head,.pcard,.card,.row,.tile,.camp__copy>*,.split__copy>*,.story2__lead>*,.story2__body>.lede,.story2__body>.btn,.pillars li,.notes li,.meter,.faq .acc,.pdp__info>*,.pfacts li,.sig__cta').forEach(function (el) {
       if (side(el)) return;
       var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
       el.style.setProperty('--d', Math.min(sib, 4) * 60 + 'ms'); el.classList.add('rv'); rio.observe(el);
@@ -487,8 +493,9 @@
   /* ---------- Events ---------- */
   document.addEventListener('click', function (e) {
     var dr = e.target.closest('.drop'); $$('.drop.open').forEach(function (d) { if (d !== dr) d.classList.remove('open'); });
-    var t = e.target.closest('[data-rail],[data-sort],[data-drop],[data-wish],[data-q],[data-add],[data-player],[data-open],[data-close],[data-act],[data-notice],[data-tab],[data-shot]');
+    var t = e.target.closest('[data-acc],[data-rail],[data-sort],[data-drop],[data-wish],[data-q],[data-add],[data-player],[data-open],[data-close],[data-act],[data-notice],[data-tab],[data-shot]');
     if (!t) return;
+    if (t.hasAttribute('data-acc')) { t.setAttribute('aria-expanded', t.parentNode.classList.toggle('open')); return; }
     if (t.dataset.rail) { var rl = t.closest('.railwrap').querySelector('.rail'); rl.scrollBy({ left: +t.dataset.rail * rl.clientWidth * 0.82, behavior: 'smooth' }); return; }
     if (t.dataset.sort) { shopSort = t.dataset.sort; $('#shop-body').innerHTML = shopGrid(); var sb = $('[data-sort="' + shopSort + '"]'); if (sb) sb.focus(); return; }
     if (t.hasAttribute('data-drop')) { var dp = t.parentNode; dp.classList.remove('shut'); t.setAttribute('aria-expanded', dp.classList.toggle('open')); return; }
