@@ -335,9 +335,9 @@
         return '<a class="squad__p" href="#shop-player-' + p.h + '" style="--accent:' + p.accent + ';--i:' + i + '" aria-label="' + p.by + ', ' + p.title + '"><img class="squad__face" src="' + p.face + '" alt="" width="440" height="660"><img class="squad__bottle" src="img/' + p.h + '-cut.webp" alt="" width="360" height="595"><span class="squad__t"><small>' + p.by + '</small><b>' + p.title + '</b><i>Signature scent</i></span></a>';
       }).join('') + '</div></div>' +
       '<div class="hero2__copy"><img class="hero2__mark" src="img/wordmark-gold.png" alt="GSCENTO" width="800" height="102"><p class="cap">Skin · Grooming · Scent</p><h1 class="sr">Greatness has a scent.</h1>' + drawn() +
-      '<div class="hero2__cta"><a class="btn btn--gold" href="#shop-fragrance">Shop the collection ' + icon('arrow') + '</a><button class="btn" data-act="to-sig">Shop by player</button></div></div>' +
+      '<div class="hero2__cta"><a class="btn btn--gold" href="#shop-fragrance">Shop the collection ' + icon('arrow') + '</a><a class="btn" href="#shop">Shop by player</a></div></div>' +
       '<i class="ridge ridge--dark"></i></section>' +
-      cats() + lineup(true) + trust() + unbox() +
+      cats() + trust() + unbox() +
       '<section class="sec light sec--alt has-ridge"><div class="wrap"><div class="sec__head"><div><p class="cap cap--gold">Packs</p><h2 class="h h--l">A scent for each day</h2><p class="lede">All four player fragrances in one box, plus small, medium and large toiletry packs.</p></div><a class="textbtn" href="#shop-pack">View packs ' + icon('arrow') + '</a></div>' +
       '<div class="rows">' + ofType('pack').map(row).join('') + '</div></div><i class="ridge ridge--dark2"></i></section>' +
       '<section class="camp"><img src="img/hero.jpg" alt="Kodi Nikorima holding a bottle of GSCENTO OG" width="1136" height="1024"><div class="wrap"><div class="camp__copy"><p class="cap cap--gold">' + og.by + '</p><h2 class="h h--l">' + og.persona + '</h2><p class="lede">' + og.stands + ' Meet OG, the scent that started it.</p><div class="hero__cta"><a class="btn btn--gold" href="#product-og">Shop OG ' + icon('arrow') + '</a><a class="btn" href="#shop-player-og">Kodi’s range</a></div></div></div></section>' +
