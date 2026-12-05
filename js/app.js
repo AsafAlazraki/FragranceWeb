@@ -20,9 +20,9 @@
       photo: 'img/hero.jpg', persona: 'The Original', stands: 'Confidence, presence and the standard everyone else chases.',
       gallery: ['img/og.jpg', 'img/box.jpg', 'img/campaign.jpg'], sizes: ['10 ml', '50 ml'], prices: { '10 ml': 39, '50 ml': 129 },
       mood: 'Dark, warm and confident', notes: { top: ['Bergamot', 'Black pepper'], heart: ['Leather', 'Lavender'], base: ['Amber', 'Oud', 'Vanilla'] }, lasts: 5, trail: 4 },
-    { h: 'prosper', type: 'scent', title: 'Prosper', by: 'Jamayne Isaako', img: 'img/prosper.jpg', face: 'img/p-prosper.jpg', accent: '#e8694a',
+    { h: 'prosper', type: 'scent', title: 'Prosper', by: 'Jamayne Isaako', img: 'img/prosper.jpg?v=2', face: 'img/p-prosper.jpg', accent: '#e8694a',
       persona: 'The Reward', stands: 'Hard work, composure and enjoying what you have earned.',
-      gallery: ['img/prosper.jpg'], sizes: ['10 ml', '50 ml'], prices: { '10 ml': 39, '50 ml': 129 },
+      gallery: ['img/prosper.jpg?v=2'], sizes: ['10 ml', '50 ml'], prices: { '10 ml': 39, '50 ml': 129 },
       mood: 'Warm, spiced and magnetic', notes: { top: ['Blood orange', 'Pink pepper'], heart: ['Cinnamon', 'Tobacco leaf'], base: ['Tonka bean', 'Sandalwood', 'Amber'] }, lasts: 5, trail: 4 },
     { h: 'legacy', type: 'scent', title: 'Legacy', by: 'Tyrone Peachey', img: 'img/legacy.jpg', face: 'img/p-legacy.jpg', accent: '#35c878',
       persona: 'The Mark', stands: 'Family, roots and what you leave behind.',
@@ -223,7 +223,7 @@
   /* ---------- Pieces ---------- */
   function trust() {
     return '<section class="trust light" aria-label="Why GSCENTO"><ul>' +
-      [['truck', 'Fast AU shipping', 'Sent from Australia'], ['pin', 'Australian owned', 'Built here, worn everywhere'], ['diamond', 'Premium quality', 'Eau de parfum strength'], ['shield', 'Secure checkout', 'Protected payments']]
+      [['truck', 'Fast AU shipping', 'Sent from Australia'], ['pin', 'Australian owned', 'Built on home soil'], ['diamond', 'Premium quality', 'Eau de parfum strength'], ['shield', 'Secure checkout', 'Protected payments']]
         .map(function (t) { return '<li>' + icon(t[0]) + '<span>' + t[1] + '<small>' + t[2] + '</small></span></li>'; }).join('') + '</ul></section>';
   }
   function sizeBtns(p, compact) {
@@ -248,7 +248,7 @@
   function card(p) {
     var foot = p.soon ? '<button class="btn" data-notice="soon">' + icon('bell') + 'Notify me</button>'
       : p.type === 'scent' ? sizeBtns(p, true)
-      : p.choose ? '<a class="btn btn--gold" href="' + href(p) + '">Choose scent</a>'
+      : p.choose ? '<a class="btn" href="' + href(p) + '">Choose scent</a>'
       : '<button class="btn btn--gold" data-add="' + p.h + '">Add to bag</button>';
     return '<article class="card" style="--accent:' + (p.accent || 'var(--gold)') + '">' + heart(p) +
       '<a class="card__img" href="' + href(p) + '" aria-label="' + name(p) + '">' + art(p) + (p.soon ? '<span class="badge">Coming soon</span>' : '') + '</a>' +
@@ -257,6 +257,39 @@
   }
   /* Gold line work that draws itself in when its section comes into view. */
   function arcs() { return ''; }
+  /* A sideways row: swipe on touch, drag or arrows with a mouse, and a line that shows how far along you are. */
+  function rail(html) {
+    return '<div class="railwrap"><div class="rail">' + html + '</div><div class="railnav"><button class="railbtn" data-rail="-1" aria-label="Previous items" disabled>' + icon('arrow') + '</button><i class="railbar"><i></i></i><button class="railbtn" data-rail="1" aria-label="Next items">' + icon('arrow') + '</button></div></div>';
+  }
+  function bindRails() {
+    $$('.railwrap').forEach(function (w) {
+      var r = w.querySelector('.rail'), bar = w.querySelector('.railbar i'), btns = w.querySelectorAll('.railbtn');
+      var sync = function () {
+        var max = r.scrollWidth - r.clientWidth, f = r.clientWidth / r.scrollWidth, at = max > 0 ? r.scrollLeft / max : 0;
+        bar.style.width = Math.min(100, f * 100) + '%';
+        bar.style.transform = 'translateX(' + (at * (1 - f) / f * 100).toFixed(2) + '%)';
+        btns[0].disabled = at < 0.01; btns[1].disabled = at > 0.99 || max <= 0;
+        w.classList.toggle('railwrap--fit', max <= 0);
+      };
+      r.addEventListener('scroll', sync, { passive: true });
+      sync();
+      /* Mouse drag */
+      var down = false, sx = 0, sl = 0, moved = false;
+      r.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = false; sx = e.clientX; sl = r.scrollLeft; });
+      window.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        var dx = e.clientX - sx;
+        if (!moved && Math.abs(dx) > 6) { moved = true; r.classList.add('drag'); }
+        if (moved) r.scrollLeft = sl - dx;
+      });
+      window.addEventListener('pointerup', function () {
+        if (!down) return; down = false;
+        if (moved) setTimeout(function () { r.classList.remove('drag'); }, 0);
+      });
+      r.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+      r.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    });
+  }
   /* Gold type that draws itself in, then fills. */
   function drawn() {
     return '<svg class="drawn" viewBox="0 0 900 250" role="img" aria-label="Greatness has a scent."><defs><linearGradient id="gs" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#a47c2c"/><stop offset=".4" stop-color="#f3dc98"/><stop offset=".66" stop-color="#c9983c"/><stop offset="1" stop-color="#f6e3a8"/></linearGradient></defs>' +
@@ -279,15 +312,16 @@
     return '<section class="sec light sec--alt"><div class="wrap faq"><div class="split__copy"><p class="cap cap--gold">Good to know</p><hr class="rule"><h2 class="h h--l">Questions, answered</h2><p class="ph">Placeholder answers</p></div><div>' +
       q.map(function (x) { return '<details><summary>' + x[0] + ' ' + icon('chevron') + '</summary><p>' + x[1] + '</p></details>'; }).join('') + '</div></div></section>';
   }
-  function story(ridge) {
-    return '<section class="sec story' + (ridge ? ' has-ridge' : '') + '"><div class="wrap"><div class="split__copy"><p class="cap cap--gold">The GSCENTO story</p><hr class="rule">' +
-      '<h2 class="h h--l">Greatness has a scent.</h2>' +
-      '<p class="lede">GSCENTO is a premium men’s fragrance, grooming and skincare brand created for the modern man, led by NRL athletes and built on performance, discipline and individuality.</p>' +
-      '<a class="btn" href="#story">Our story ' + icon('arrow') + '</a></div></div>' + (ridge ? '<i class="ridge ridge--ivory"></i>' : '') + '</section>';
+  function story(cut) {
+    return '<section class="sec story2' + (cut ? ' has-cut' : '') + '"><div class="wrap story2__g"><div class="story2__lead"><p class="cap cap--gold">The GSCENTO story</p><hr class="rule">' +
+      '<h2 class="story2__h">Built on <em>performance</em>, <em>discipline</em> and <em>individuality</em>.</h2><p class="story2__sign">Greatness has a scent.</p></div>' +
+      '<div class="story2__body"><p class="lede">GSCENTO is a premium men’s fragrance, grooming and skincare brand created for the modern man, led by NRL athletes.</p>' +
+      '<ol class="pillars"><li><span>01</span><strong>Performance</strong><p>Scents made to go the distance.</p></li><li><span>02</span><strong>Discipline</strong><p>A daily routine of skin, grooming and scent.</p></li><li><span>03</span><strong>Individuality</strong><p>Each player, his own signature.</p></li></ol>' +
+      '<a class="btn" href="#story">Our story ' + icon('arrow') + '</a></div></div></section>';
   }
   function lineup(link) {
-    return '<section class="sec sig has-ridge" id="sig"><div class="wrap"><div class="sig__head"><p class="cap cap--gold">Shop by player</p><h2 class="h h--l">The Signature Collection</h2><p class="sig__sub">Four players. Four signature scents.</p></div>' + players() +
-      (link ? '<p class="sig__cta"><a class="btn btn--gold" href="#shop-fragrance">Shop the collection ' + icon('arrow') + '</a></p>' : '') + '</div><i class="ridge ridge--ivory"></i></section>';
+    return '<section class="sec sig has-cut" id="sig"><div class="wrap"><div class="sig__head"><p class="cap cap--gold">Shop by player</p><h2 class="h h--l">The Signature Collection</h2><p class="sig__sub">Four players. Four signature scents.</p></div>' + players() +
+      (link ? '<p class="sig__cta"><a class="btn btn--gold" href="#shop-fragrance">Shop the collection ' + icon('arrow') + '</a></p>' : '') + '</div></section>';
   }
   function meter(label, n, text) {
     var seg = ''; for (var i = 1; i <= 5; i++) seg += '<i' + (i <= n ? ' class="on"' : '') + '></i>';
@@ -309,7 +343,7 @@
       '<section class="camp"><img src="img/hero.jpg" alt="Kodi Nikorima holding a bottle of GSCENTO OG" width="1136" height="1024"><div class="wrap"><div class="camp__copy"><p class="cap cap--gold">' + og.by + '</p><h2 class="h h--l">' + og.persona + '</h2><p class="lede">' + og.stands + ' Meet OG, the scent that started it.</p><div class="hero__cta"><a class="btn btn--gold" href="#product-og">Shop OG ' + icon('arrow') + '</a><a class="btn" href="#shop-player-og">Kodi’s range</a></div></div></div></section>' +
       story(true) +
       '<section class="sec light"><div class="wrap"><div class="sec__head"><div><p class="cap cap--gold">The range to come</p><h2 class="h h--l">More than a fragrance</h2><p class="lede">Merch, grooming and skin are on the way. Tap any piece and we will tell you the moment it lands.</p></div><a class="textbtn" href="#shop-merch">View all merch ' + icon('arrow') + '</a></div>' +
-      '<div class="rail">' + ofType('merch').concat(PRODUCTS.filter(function (p) { return p.cat === 'grooming' || p.cat === 'skin'; }).slice(0, 6)).map(card).join('') + '</div></div></section>' +
+      rail(ofType('merch').concat(PRODUCTS.filter(function (p) { return p.cat === 'grooming' || p.cat === 'skin'; }).slice(0, 6)).map(card).join('')) + '</div></section>' +
       faq();
   }
 
@@ -407,7 +441,7 @@
     }, { rootMargin: '0px 0px 8% 0px', threshold: 0 });
     var side = function (el) { var p = el.parentNode; return p && p.classList && (p.classList.contains('rail') || (p.classList.contains('scents') && window.innerWidth < 760)); };
     $$('.rail,.scents').forEach(function (el) { if (el.classList.contains('rail') || window.innerWidth < 760) { el.classList.add('rv'); rio.observe(el); } });
-    $$('.sec__head,.sig__head,.pcard,.card,.row,.tile,.camp__copy>*,.split__copy>*,.notes li,.meter,.faq details,.pdp__info>*,.pfacts li,.sig__cta').forEach(function (el) {
+    $$('.sec__head,.sig__head,.pcard,.card,.row,.tile,.camp__copy>*,.split__copy>*,.story2__lead>*,.story2__body>.lede,.story2__body>.btn,.pillars li,.notes li,.meter,.faq details,.pdp__info>*,.pfacts li,.sig__cta').forEach(function (el) {
       if (side(el)) return;
       var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
       el.style.setProperty('--d', Math.min(sib, 4) * 60 + 'ms'); el.classList.add('rv'); rio.observe(el);
@@ -439,6 +473,7 @@
     });
     window.scrollTo(0, 0);
     reveal();
+    bindRails();
     var hz = $('.hero2');
     if (hz && !splashUp) requestAnimationFrame(function () { requestAnimationFrame(function () { hz.classList.add('go'); }); });
     if (io) io.disconnect();
@@ -452,8 +487,9 @@
   /* ---------- Events ---------- */
   document.addEventListener('click', function (e) {
     var dr = e.target.closest('.drop'); $$('.drop.open').forEach(function (d) { if (d !== dr) d.classList.remove('open'); });
-    var t = e.target.closest('[data-sort],[data-drop],[data-wish],[data-q],[data-add],[data-player],[data-open],[data-close],[data-act],[data-notice],[data-tab],[data-shot]');
+    var t = e.target.closest('[data-rail],[data-sort],[data-drop],[data-wish],[data-q],[data-add],[data-player],[data-open],[data-close],[data-act],[data-notice],[data-tab],[data-shot]');
     if (!t) return;
+    if (t.dataset.rail) { var rl = t.closest('.railwrap').querySelector('.rail'); rl.scrollBy({ left: +t.dataset.rail * rl.clientWidth * 0.82, behavior: 'smooth' }); return; }
     if (t.dataset.sort) { shopSort = t.dataset.sort; $('#shop-body').innerHTML = shopGrid(); var sb = $('[data-sort="' + shopSort + '"]'); if (sb) sb.focus(); return; }
     if (t.hasAttribute('data-drop')) { var dp = t.parentNode; dp.classList.remove('shut'); t.setAttribute('aria-expanded', dp.classList.toggle('open')); return; }
     if (t.dataset.wish) { e.preventDefault(); return toggleWish(t.dataset.wish); }

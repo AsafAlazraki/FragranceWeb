@@ -558,7 +558,7 @@ html{background:#050505}
 .squad__face{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*90ms)}
 .squad__t{animation:rise 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.55s + var(--i)*110ms)}
 .hero2:not(.go) .squad__face,.hero2:not(.go) .squad__bottle,.hero2:not(.go) .squad__t{animation-play-state:paused}
-.squad__face{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;filter:brightness(.9);transition:filter .7s var(--ease);-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 97%);mask-image:linear-gradient(180deg,#000 60%,transparent 97%)}
+.squad__face{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;filter:brightness(1.02) contrast(1.04);transition:filter .7s var(--ease);-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 97%);mask-image:linear-gradient(180deg,#000 60%,transparent 97%)}
 @media(min-width:900px){.squad__p:first-child .squad__face{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(180deg,#000 60%,transparent 97%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(180deg,#000 60%,transparent 97%);mask-composite:intersect}.squad__p:last-child .squad__face{-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 30%),linear-gradient(180deg,#000 60%,transparent 97%);-webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,transparent 0%,#000 30%),linear-gradient(180deg,#000 60%,transparent 97%);mask-composite:intersect}.squad__in{gap:0}}
 .squad__p:hover .squad__face{filter:brightness(1.1)}
 .squad__bottle{position:absolute;left:50%;top:24cqw;width:13.6cqw;height:auto;translate:-50% 0;z-index:3;filter:drop-shadow(0 0 2.2cqw color-mix(in srgb,var(--accent) 60%,transparent)) drop-shadow(0 1cqw 1cqw rgba(0,0,0,.6));transition:transform .7s var(--ease),filter .7s var(--ease);animation:bottle-in 1.3s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.3s + var(--i)*110ms)}
@@ -729,3 +729,59 @@ html{background:#050505}
 @keyframes splash-glow{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
 .sizes--c .sizebtn{justify-content:center}
 .sizes--c .sizebtn span{display:none}
+
+/* Clean angled cut between dark and light, with a gold hairline */
+.sec.has-cut{position:relative;padding-bottom:calc(clamp(52px,7vw,104px) + clamp(30px,5.4vw,84px))}
+.has-cut::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(30px,5.4vw,84px);z-index:2;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 1.2px),#d4a94e calc(50% - 1.2px),#f3dc98 calc(50% + .2px),var(--next,#f6f4ef) calc(50% + .9px))}
+
+/* Story: editorial, type led */
+.story2{background:#050505;position:relative;overflow:hidden;isolation:isolate}
+.story2::before{content:"";position:absolute;right:-8%;top:50%;width:min(86vw,640px);aspect-ratio:420/508;translate:0 -46%;background:url(../img/g.png) center/contain no-repeat;opacity:.07;z-index:-1}
+.story2__g{display:grid;gap:clamp(30px,5vw,80px)}
+.story2__lead{display:grid;gap:22px;align-content:start;justify-items:start}
+.story2__h{font-weight:300;font-style:italic;font-size:clamp(31px,5.4vw,70px);line-height:1.1;letter-spacing:-.005em;text-wrap:balance;max-width:14ch}
+.story2__h em{font-style:italic;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.story2__sign{font-size:11px;letter-spacing:.34em;text-transform:uppercase;font-style:italic;color:var(--gold)}
+.story2__body{display:grid;gap:26px;align-content:start;justify-items:start}
+.pillars{display:grid;width:100%;border-top:1px solid var(--line)}
+.pillars li{display:grid;grid-template-columns:52px 1fr;gap:4px 12px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pillars span{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:500}
+.pillars strong{font-size:14px;letter-spacing:.26em;text-transform:uppercase;font-weight:500}
+.pillars p{grid-column:2;color:var(--fg3);font-size:15px}
+@media(min-width:900px){.story2__g{grid-template-columns:1.15fr .85fr;align-items:center}.story2__body{border-left:1px solid var(--line);padding-left:clamp(28px,4vw,64px)}}
+.card .btn{white-space:nowrap;font-size:10.5px;letter-spacing:.14em}
+
+/* Sideways rows: arrows, drag and a progress line */
+.railnav{display:flex;align-items:center;gap:14px;margin-top:20px}
+.railbar{flex:1;height:2px;background:color-mix(in srgb,var(--fg) 14%,transparent);position:relative;overflow:hidden}
+.railbar i{position:absolute;inset:0 auto 0 0;width:30%;background:var(--foil);transition:transform .25s linear}
+.railbtn{width:48px;height:48px;border:1px solid color-mix(in srgb,var(--fg) 30%,transparent);display:none;place-items:center;color:var(--fg);transition:border-color .4s var(--ease),background-color .4s var(--ease),opacity .4s var(--ease),transform .4s var(--ease)}
+.railbtn:hover{border-color:var(--fg);background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.railbtn:active{transform:scale(.96)}
+.railbtn[disabled]{opacity:.28;pointer-events:none}
+.railbtn:first-child .icon{transform:scaleX(-1)}
+.railbtn .icon{width:20px;height:20px}
+.railwrap--fit .railnav{display:none}
+@media(hover:hover) and (pointer:fine){.railbtn{display:grid}.rail{cursor:grab}}
+@media(min-width:900px){.railbtn{display:grid}}
+.rail.drag{cursor:grabbing;scroll-snap-type:none;user-select:none;-webkit-user-select:none}
+.rail.drag *{pointer-events:none}
+
+/* Trust strip: every item starts at the top so icons, titles and lines share rows */
+.trust li{align-content:start}
+.trust li small{white-space:nowrap}
+@media(max-width:520px){.trust li{font-size:10.5px;letter-spacing:.16em}.trust li small{font-size:12.5px}}
+/* Footer: compact */
+.ftr{padding:clamp(28px,4vw,48px) 0 18px}
+.ftr__grid{gap:24px}
+.ftr__brand{gap:10px}
+.news{max-width:380px}
+.news input{min-height:44px;padding:0 12px}
+.ftr__cols{gap:18px 20px}
+.ftr__cols h3{margin-bottom:6px}
+.ftr__cols a,.ftr__cols button{padding:4px 0;font-size:13.5px}
+.ftr__base{margin-top:22px;padding-top:14px}
+@media(min-width:900px){.ftr__grid{gap:48px}}
+
+/* Player cards: sizes and the range link sit on the same line across every card */
+.pcard__body{grid-template-rows:auto auto auto 1fr auto auto;align-content:stretch}
